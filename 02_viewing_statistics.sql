@@ -1,0 +1,1 @@
+SELECT content_type, COUNT(views) AS titles_with_views, ROUND(AVG(views)) AS average_views, PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY views) AS median_views FROM netflix_titles WHERE report_period = '2026-H1' AND views IS NOT NULL GROUP BY content_type ORDER BY content_type;

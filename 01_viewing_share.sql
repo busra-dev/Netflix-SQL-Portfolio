@@ -1,0 +1,1 @@
+SELECT content_type, SUM(hours_viewed) AS total_hours_viewed, ROUND(100.0 * SUM(hours_viewed) / SUM(SUM(hours_viewed)) OVER (), 2) AS share_pct FROM netflix_titles WHERE report_period = '2026-H1' AND hours_viewed IS NOT NULL GROUP BY content_type ORDER BY total_hours_viewed DESC;

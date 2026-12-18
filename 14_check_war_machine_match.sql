@@ -1,0 +1,1 @@
+SELECT report_period, content_type, title, release_date, runtime_minutes, hours_viewed, views FROM netflix_titles WHERE content_type = 'Movies' AND title = 'War Machine' ORDER BY report_period, release_date;

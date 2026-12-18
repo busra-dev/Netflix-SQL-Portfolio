@@ -1,0 +1,2 @@
+-- Viewing hours and content-type share by report period
+SELECT report_period, content_type, SUM(hours_viewed) AS total_hours_viewed, ROUND(100.0 * SUM(hours_viewed) / SUM(SUM(hours_viewed)) OVER (PARTITION BY report_period), 2) AS share_pct FROM netflix_titles WHERE hours_viewed IS NOT NULL GROUP BY report_period, content_type ORDER BY report_period, content_type;

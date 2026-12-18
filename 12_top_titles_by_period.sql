@@ -1,0 +1,2 @@
+-- Top five titles by views within each period and content type
+WITH ranked_titles AS (SELECT report_period, content_type, title, views, hours_viewed, runtime_minutes, ROW_NUMBER() OVER (PARTITION BY report_period, content_type ORDER BY views DESC, title) AS rank_in_group FROM netflix_titles WHERE views IS NOT NULL) SELECT report_period, content_type, rank_in_group, title, views, hours_viewed, runtime_minutes FROM ranked_titles WHERE rank_in_group <= 5 ORDER BY report_period, content_type, rank_in_group;

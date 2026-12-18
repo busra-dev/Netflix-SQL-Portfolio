@@ -1,0 +1,6 @@
+# Keep source workbooks and local exports out of the public repository
+/data/
+*.xlsx
+*_unicode.txt
+*_verified.csv
+netflix_*_202*.csv
